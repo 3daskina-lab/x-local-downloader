@@ -1,0 +1,31 @@
+# Android / Gradle build outputs
+*.iml
+.gradle/
+.kotlin/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Local SDK & IDE configuration
+local.properties
+/local.properties
+.idea/
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# Signing secrets (NEVER commit!)
+keystore/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# OS files
+.DS_Store
+Thumbs.db

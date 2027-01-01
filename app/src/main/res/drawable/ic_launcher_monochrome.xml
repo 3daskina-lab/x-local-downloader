@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pure alpha-channel monochrome silhouette for Android 13+ Material You themed icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left wing of X (clean gap in bottom-center for arrow) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,32h11.5L54,48L54,53.5L47.5,58.5L47.5,63.5L42,74H31l17.5,-18.5L31,32z" />
+    <!-- Right wing of X (clean gap in bottom-center for arrow) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M77,32H65.5L54,48L54,53.5L60.5,58.5L60.5,63.5L66,74H77L59.5,55.5L77,32z" />
+    <!-- Downward download arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,57h6v7.5h3.5L54,72l-6.5,-7.5H51z" />
+    <!-- Local security landing bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46.5,74.2h15v2.6h-15z" />
+</vector>
