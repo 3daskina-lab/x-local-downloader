@@ -1,8 +1,8 @@
 <div align="center">
   <img src="docs/assets/logo.png" alt="X Local DL Logo" width="140" />
   <h1>X Local DL</h1>
-  <p><strong>Ad-free, 100% on-device, privacy-hardened X (Twitter) video downloader for Android.</strong></p>
-  <p>🌐 <strong>English:</strong> <a href="README.md">README.md</a> · <strong>Türkçe:</strong> <a href="README.tr.md">README.tr.md</a></p>
+  <p><strong>Reklamsız, %100 yerel ve güvenlik odaklı Android X (Twitter) video indirici.</strong></p>
+  <p>🌐 <strong>Türkçe:</strong> <a href="README.md">README.md</a> · <strong>English:</strong> <a href="README.en.md">README.en.md</a></p>
 
   <p>
     <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-10B981?style=flat-square&logo=android&logoColor=white" />
@@ -15,9 +15,7 @@
 
 ---
 
-**X Local DL** lets you download X (Twitter) videos directly to your phone via the Android **Share** menu without leaving your X feed. There are **no** third-party downloader servers, ad SDKs, trackers, or cloud backends — all extraction and downloading happen strictly on your device.
-
-> **Note:** The app interface is currently in **Turkish** (`İndir`, `Geçmiş`, `Güvenlik`). All documentation and security audits are provided in both English and Turkish.
+**X Local DL**, X (Twitter) üzerinde gezinirken uygulamadan çıkmadan doğrudan Android **Paylaş** menüsü üzerinden videoları cihazına indirmeni sağlar. Üçüncü parti indirme siteleri, reklam SDK'ları, takipçiler veya bulut sunucuları **yoktur**; tüm çözümleme ve indirme işlemleri tamamen telefonunda gerçekleşir.
 
 <p align="center">
   <img src="docs/assets/launcher-preview.png" alt="X Local DL Adaptive Launcher Icon Preview" width="600" />
@@ -25,67 +23,68 @@
 
 ---
 
-## ✨ Features
+## ✨ Özellikler
 
-- **Download Without Leaving X (Share Sheet Overlay):** Tap **Share → X Local DL** under any video post to open a transparent `ModalBottomSheet` overlay — keep your exact scroll position in X.
-- **Hybrid On-Device Engine:**
-  1. **Direct CDN (`cdn.syndication.twimg.com`):** Fast, lightweight, minimal CPU overhead.
-  2. **Local `yt-dlp` + FFmpeg Fallback:** Automatically falls back to the bundled on-device `yt-dlp` engine (`youtubedl-android`) for restricted or HLS/DASH streams.
-- **Multi-Media Support:** Handles multiple videos in a single post, `animated_gif` clips, and quoted-tweet (`quoted_tweet`) videos.
-- **Quality Selection & Auto-Download:** Lists all available MP4 resolutions sorted highest-first (`1080p`, `720p`, `480p`, etc.), with an optional auto-download-on-share toggle.
-- **Local History:** Stores downloaded items strictly inside private app `SharedPreferences` with quick open, share, and clear controls.
-- **Modern Dark UI & Adaptive Icon:** Dark OLED Material 3 theme, custom Adaptive Icon, and Android 13+ Material You `monochrome` themed icon support.
+- **X'ten Çıkmadan İndirme (Share Sheet Overlay):** X'te videonun altındaki **Paylaş → X Local DL** seçeneğine dokunduğunda şeffaf bir alt panel (`ModalBottomSheet`) açılır; akıştaki yerini kaybetmezsin.
+- **Hibrit Yerel Motor:**
+  1. **Direkt CDN (`cdn.syndication.twimg.com`):** Hızlı, hafif, sıfır ek işlemci kullanımı.
+  2. **Cihaz İçi `yt-dlp` + FFmpeg Fallback:** Direkt CDN sonuç döndüremezse veya kısıtlı/HLS akışlarda otomatik olarak cihaz içi `yt-dlp` motoruna (`youtubedl-android`) geçer.
+- **Çoklu Medya Desteği:** Tek gönderideki birden fazla video, `animated_gif` ve alıntılanan tweet (`quoted_tweet`) videolarını destekler.
+- **Kalite Seçimi & Otomatik İndirme:** Mevcut tüm MP4 çözünürlüklerini yüksekten düşüğe sıralar (`1080p`, `720p`, `480p` vb.). İstersen ayarlardan paylaşımda otomatik indirmeyi açabilirsin.
+- **Yerel Geçmiş:** İndirilen videoların listesi yalnızca uygulamanın özel alanında (`SharedPreferences`) tutulur; oynatma, paylaşma ve temizleme seçenekleri içerir.
+- **Modern Arayüz & İkon:** Koyu OLED Material 3 tema, özel Adaptive Icon ve Android 13+ Material You tek renk (`monochrome`) ikon desteği.
+- **Türkçe Arayüz:** Baştan sona sade ve anlaşılır Türkçe kullanım.
 
 ---
 
-## 🛡️ Security & Privacy Architecture
+## 🛡️ Güvenlik ve Gizlilik Mimarisi
 
-See [`SECURITY.md`](SECURITY.md) for full details, threat model notes, and APK verification commands.
+Detaylı denetim adımları ve ağ politikası için [`SECURITY.md`](SECURITY.md) (English: [`SECURITY.en.md`](SECURITY.en.md)) dosyasına göz atabilirsin.
 
-| Safeguard | Implementation Detail |
+| Koruma | Uygulama Detayı |
 | --- | --- |
-| **HTTPS Only (TLS 1.2+)** | `usesCleartextTraffic="false"`, `network_security_config.xml`, and `ConnectionSpec.MODERN_TLS` block all unencrypted HTTP traffic. |
-| **Strict Domain Allowlist** | An OkHttp interceptor checks every outbound request: only `x.com`, `twitter.com`, `t.co`, `cdn.syndication.twimg.com`, and `*.twimg.com`. |
-| **Tracking Parameter Stripping** | `?s=`, `?t=`, `?ref_src=`, and other tracking parameters are stripped before any request is made (`https://x.com/i/status/<id>`). |
-| **Zero Cookies & Zero Cache** | `CookieJar.NO_COOKIES`, `cache(null)`, `followRedirects(false)`, and `--no-cookies --no-cache-dir --no-playlist` for `yt-dlp`. |
-| **Zero Ads / Analytics** | No AdMob, Firebase, Crashlytics, telemetry, or third-party proxy servers. |
-| **No Account / Accessibility Access** | No X login required; zero `AccessibilityService`, location, contacts, camera, microphone, or all-files permissions. |
-| **Cloud Backup Disabled** | `android:allowBackup="false"` and `data_extraction_rules.xml` exclude all app data from cloud backups and device transfers. |
-| **Scoped Storage (`MediaStore`)** | Videos are written strictly to `Movies/XLocalDL`; files belonging to other apps are never accessed. |
-| **Manual-Only Updates** | Never auto-updates on startup; `yt-dlp` updates only when explicitly triggered by the user from the **Security** tab. |
+| **Sadece HTTPS (TLS 1.2+)** | `usesCleartextTraffic="false"`, `network_security_config.xml` ve `ConnectionSpec.MODERN_TLS` ile şifresiz HTTP tamamen engellenir. |
+| **Katı Alan Adı Kilidi (Allowlist)** | Her giden istek OkHttp interceptor tarafından kontrol edilir: yalnızca `x.com`, `twitter.com`, `t.co`, `cdn.syndication.twimg.com` ve `*.twimg.com`. |
+| **İzleme Parametresi Temizliği** | Paylaşılan linklerdeki `?s=`, `?t=`, `?ref_src=` gibi takip parametreleri istek atılmadan önce silinir (`https://x.com/i/status/<id>`). |
+| **Sıfır Çerez & Sıfır Önbellek** | `CookieJar.NO_COOKIES`, `cache(null)`, `followRedirects(false)` ve `yt-dlp` için `--no-cookies --no-cache-dir --no-playlist`. |
+| **Sıfır Reklam / Analitik** | AdMob, Firebase, Crashlytics veya herhangi bir 3. parti telemetri / aracı sunucu yoktur. |
+| **Hesap & Erişilebilirlik İzni Yok** | X hesabına giriş gerekmez; `AccessibilityService`, konum, rehber, kamera, mikrofon veya tüm dosyalara erişim izni istenmez. |
+| **Bulut Yedekleme Kapalı** | `android:allowBackup="false"` ve `data_extraction_rules.xml` ile tüm alanlar bulut/cihaz aktarımından hariç tutulur. |
+| **Scoped Storage (`MediaStore`)** | Videolar yalnızca `Movies/XLocalDL` klasörüne kaydedilir; diğer uygulamalara ait dosyalar okunmaz. |
+| **Manuel Güncelleme Politikası** | Uygulama açılışta asla otomatik indirme/güncelleme yapmaz; `yt-dlp` yalnızca kullanıcı **Güvenlik** sekmesinden isterse güncellenir. |
 
-### Compiled APK Permissions
-Verified via `aapt2 dump permissions`:
-- `android.permission.INTERNET` — Direct HTTPS requests to X/Twitter media servers
-- `android.permission.POST_NOTIFICATIONS` — Optional completion notification (Android 13+)
-- `android.permission.WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="28"`) — Gallery saving on Android 8/9 only
+### Derlenmiş APK İzinleri
+`aapt2 dump permissions` çıktısında yalnızca şu izinler bulunur:
+- `android.permission.INTERNET` — X/Twitter medya sunucularına bağlanmak için
+- `android.permission.POST_NOTIFICATIONS` — Opsiyonel indirme tamamlandı bildirimi (Android 13+)
+- `android.permission.WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="28"`) — Yalnızca Android 8/9 cihazlarda galeri kaydı için
 
 ---
 
-## 📲 Installation & Usage
+## 📲 Kurulum ve Kullanım
 
-### Install Pre-built APK (Recommended)
-1. Download `app-arm64-v8a-release.apk` from [**Releases**](https://github.com/3daskina-lab/x-local-downloader/releases/latest) (recommended for almost all modern Android phones).
-2. Open the APK on your device and approve *"Install from this source"* if prompted.
-3. Or install via USB + ADB:
+### Hazır APK ile Kurulum (Önerilen)
+1. [**Releases**](https://github.com/3daskina-lab/x-local-downloader/releases/latest) sayfasından `app-arm64-v8a-release.apk` dosyasını indir (güncel Android telefonların neredeyse tamamı `arm64-v8a` kullanır).
+2. İndirdiğin dosyaya dokunup kurulumu tamamla (gerekirse *"Bu kaynaktan yüklemeye izin ver"* seçeneğini aç).
+3. İstersen USB + ADB ile de kurabilirsin:
    ```bash
    adb install -r app-arm64-v8a-release.apk
    ```
 
-### Usage
-1. **Directly from X:** Tap **Share** on a video post → pick **X Local DL** → choose quality → tap **İndir** (Download).
-2. **Manual URL paste:** Open the app, paste an X link, and tap **Analiz Et / İndir**.
-3. Videos are saved directly to **`Movies/XLocalDL`** in your gallery.
+### Kullanım
+1. **Direkt X içinden:** Bir videonun altındaki **Paylaş** simgesine dokun → **X Local DL** seç → kaliteyi belirle → **İndir**.
+2. **Manuel link ile:** Uygulamayı aç, X bağlantısını yapıştır ve **Analiz Et / İndir** düğmesine dokun.
+3. İndirilen videolar galerinde **`Movies/XLocalDL`** albümüne kaydedilir.
 
 ---
 
-## 🛠️ Building from Source
+## 🛠️ Kaynak Koddan Derleme
 
-### Requirements
-- **JDK 17** (e.g., Eclipse Temurin 17)
+### Gereksinimler
+- **JDK 17** (örn. Eclipse Temurin 17)
 - **Android SDK** (`compileSdk = 36`, `targetSdk = 35`, `minSdk = 26`, `build-tools 35.0.0` / `36.0.0`)
 
-### Unit Tests & Debug Build
+### Test ve Debug Derlemesi
 ```bash
 git clone https://github.com/3daskina-lab/x-local-downloader.git
 cd x-local-downloader
@@ -96,56 +95,56 @@ Windows PowerShell:
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
-### Signed Release Build
-For security reasons, **no signing keystore (`.jks`) is committed** to this repository. To sign your own release APK, generate `keystore/local-release.jks` and create `keystore/keystore.properties` (both are gitignored):
+### İmzalı Release APK Derlemesi
+Güvenlik nedeniyle bu depoda **hiçbir imzalama anahtarı (`.jks`) bulunmaz**. Kendi anahtarınla imzalamak için `keystore/local-release.jks` oluşturup `keystore/keystore.properties` dosyasına şu bilgileri ekle (ikisi de `.gitignore` içindedir):
 ```properties
 storeFile=keystore/local-release.jks
-storePassword=YOUR_PASSWORD
+storePassword=SENIN_SIFREN
 keyAlias=xlocaldl
-keyPassword=YOUR_PASSWORD
+keyPassword=SENIN_SIFREN
 ```
-Then run:
+Ardından:
 ```bash
 ./gradlew assembleRelease
 ```
-Outputs are generated under `app/build/outputs/apk/release/` (`arm64-v8a`, `armeabi-v7a`, and `universal`).
+Çıktılar `app/build/outputs/apk/release/` altında `arm64-v8a`, `armeabi-v7a` ve `universal` olarak üretilir.
 
 ---
 
-## 📁 Project Structure
+## 📁 Proje Yapısı
 
 ```text
 app/src/
 ├── main/kotlin/com/local/xdownloader/
-│   ├── XLocalApp.kt                 # Notification channel + async yt-dlp initialization
-│   ├── MainActivity.kt              # 3-tab main UI (Download / History / Security)
-│   ├── ShareReceiverActivity.kt     # Transparent ACTION_SEND Bottom Sheet overlay
+│   ├── XLocalApp.kt                 # Bildirim kanalı + arka planda yt-dlp başlatma
+│   ├── MainActivity.kt              # 3 sekmeli ana ekran (İndir / Geçmiş / Güvenlik)
+│   ├── ShareReceiverActivity.kt     # Şeffaf ACTION_SEND Bottom Sheet arayüzü
 │   ├── security/
-│   │   ├── UrlSecurity.kt           # HTTPS enforcement, host allowlist, tracking strip, filename sanitizer
-│   │   └── HardenedHttpClient.kt    # TLS 1.2+, cookieless/cacheless OkHttp, manual t.co resolver
+│   │   ├── UrlSecurity.kt           # HTTPS, host allowlist, tracking temizliği, dosya adı güvenliği
+│   │   └── HardenedHttpClient.kt    # TLS 1.2+, çerezsiz/önbelleksiz OkHttp, manuel t.co çözümleyici
 │   ├── engine/
-│   │   ├── SyndicationExtractor.kt  # Direct CDN (cdn.syndication.twimg.com) extractor
-│   │   ├── YtDlpEngine.kt           # On-device yt-dlp + FFmpeg wrapper (manual updates only)
-│   │   └── HybridDownloadManager.kt # Hybrid routing, download pipeline, local notifications
+│   │   ├── SyndicationExtractor.kt  # Direkt CDN (cdn.syndication.twimg.com) motoru
+│   │   ├── YtDlpEngine.kt           # Cihaz içi yt-dlp + FFmpeg motoru (manuel güncelleme)
+│   │   └── HybridDownloadManager.kt # Motor seçimi, indirme akışı ve yerel bildirim yönetimi
 │   ├── storage/
-│   │   ├── MediaStoreSaver.kt       # Scoped Storage (Movies/XLocalDL) writer
-│   │   └── LocalPrefsRepository.kt  # Private local prefs & history (backup disabled)
-│   ├── model/Models.kt              # Data models & preference enums
+│   │   ├── MediaStoreSaver.kt       # Scoped Storage (Movies/XLocalDL) kayıt katmanı
+│   │   └── LocalPrefsRepository.kt  # Yerel ayarlar ve geçmiş (yedeklemeye kapalı)
+│   ├── model/Models.kt              # Veri modelleri ve tercih enumları
 │   └── ui/
-│       ├── theme/Theme.kt           # Dark OLED Material 3 theme
+│       ├── theme/Theme.kt           # Koyu OLED Material 3 tema
 │       ├── components/DownloadSheetContent.kt
 │       └── util/FormatUtils.kt
 └── test/kotlin/com/local/xdownloader/
-    ├── UrlSecurityTest.kt           # Allowlist, malicious URL rejection & path traversal tests
-    └── SyndicationExtractorTest.kt  # Token algorithm & JSON parsing tests
+    ├── UrlSecurityTest.kt           # Allowlist, güvensiz URL reddi, path traversal testleri
+    └── SyndicationExtractorTest.kt  # Token algoritması ve JSON ayrıştırma testleri
 ```
 
 ---
 
-## ⚖️ Disclaimer
+## ⚖️ Sorumluluk Reddi
 
-This project is intended solely for personal, offline saving of publicly accessible media. It does not bypass DRM, authentication, or private-account restrictions. Copyrights belong to their respective creators; users are responsible for how they use downloaded media.
+Bu uygulama yalnızca kişisel ve çevrimdışı kullanım için, herkese açık medyaların doğrudan cihazına kaydedilmesi amacıyla geliştirilmiştir. DRM koruması aşmaz, kimlik doğrulama veya özel hesap erişimini bypass etmez. İndirilen içeriklerin telif hakları ilgili içerik üreticilerine aittir; içerik kullanımından doğan sorumluluk kullanıcıya aittir.
 
-## License
+## Lisans
 
-Licensed under the [MIT License](LICENSE).
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
